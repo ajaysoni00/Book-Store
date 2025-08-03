@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Store</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="notification">Book added to Cart!</div>
+    <h1>Book Store</h1>
+    <div class="tabBar">
+      <div class="storeTab activeTab">Store</div>
+      <div class="adminTab">Admin</div>
+      <div class="cartTab">
+        Cart
+        <span class="alert none"></span>
+      </div>
+    </div>
+
+    <div class="store">
+      <div class="searchBar">
+        <input
+          autofocus
+          type="search"
+          name="search"
+          id="search"
+          placeholder="Search for a book by name or description"
+        />
+      </div>
+
+      <!-- <div class="book">
+        <div class="bookInfo">
+          <p class="bookName">Atomic Habits</p>
+          <p class="bookDescription">desceiptes</p>
+          <p class="price">$50</p>
+        </div>
+        <div class="addToCart">
+          <p class="non">Add to cart</p>
+          <div class="counter none">
+            <button class="decrement">-</button>
+            <span class="counterDisplay">1</span>
+            <button class="increment">+</button>
+          </div>
+        </div>
+      </div> -->
+    </div>
+
+    <div class="admin none">
+      <div class="logIn">
+        <h2>Admin Login</h2>
+        <form id="loginForm">
+          <label for="username">Username:</label>
+          <input
+            type="text"
+            name="username"
+            id="username"
+            placeholder="Username"
+            required
+          />
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Password"
+            required
+          />
+          <div class="showSec">
+            <button type="button">Show Password</button>
+          </div>
+          <div class="formBtn">
+            <input id="logInBtn" type="submit" value="Log In" />
+            <input type="reset" value="Reset" />
+          </div>
+        </form>
+      </div>
+
+      <div class="loggedIn none">
+        <h2>Add a New Book</h2>
+        <!-- <div class="inputs"> -->
+        <form id="addBookForm">
+          <label
+            >Book Name:
+
+            <input type="text" name="bookName" id="bookName" required />
+          </label>
+          <label
+            >Price:
+
+            <input type="number" name="price" id="bookPrice" required min="0" />
+          </label>
+          <label
+            >Description:
+
+            <textarea
+              name="description"
+              id="bookDescription"
+              required
+            ></textarea>
+          </label>
+          <!-- </div> -->
+          <button type="submit" id="addBookBtn">Add Book</button>
+        </form>
+        <button type="button" id="logOut">Log Out</button>
+      </div>
+    </div>
+
+    <div class="cart none">
+      <h2>Cart</h2>
+      <div class="emptyCart">
+        <p>Your Cart is Empty</p>
+        <p id="totalPrice">Total Price: <span>$0.00</span></p>
+      </div>
+
+      <div class="fullCart none">
+        <div class="cartItem">
+          <!-- <div class="bookInCart">
+            <div class="cartBook">asdfasg</div>
+            <div class="bookTotal">34</div>
+          </div> -->
+        </div>
+
+        <div class="grandTotal">
+          Total Price:
+          <span>$0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

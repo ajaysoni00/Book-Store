@@ -1,0 +1,499 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+* {
+  padding: 0;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+/* For WebKit browsers (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e1e; /* dark background */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: blueviolet;
+  border-radius: 10px;
+  border: 2px solid #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9b5de5; /* lighter purple on hover */
+}
+
+/* For Firefox */
+body {
+  scrollbar-width: thin;
+  scrollbar-color: blueviolet #1e1e1e;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  max-width: 100vw;
+  min-height: 100vh;
+  background-color: #121212;
+}
+
+h1 {
+  position: absolute;
+  top: 50px;
+  font-size: 2.5rem;
+  color: #e0f7fa;
+}
+
+.tabBar {
+  position: absolute;
+  top: 140px;
+  display: flex;
+  gap: 25px;
+}
+.alert {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ff3300;
+  box-shadow: 0 0 5px #ff3300;
+}
+.tabBar div {
+  height: 40px;
+  width: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e0f7fa;
+  border: rgb(43, 168, 226);
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease-out;
+}
+.tabBar div:hover {
+  background-color: rgb(43, 168, 226);
+  color: white;
+  border: none;
+}
+.activeTab {
+  background-color: rgb(43, 168, 226) !important;
+  color: white !important;
+  border: none !important;
+}
+.store {
+  position: absolute;
+  top: 200px;
+  background-color: #121212;
+  max-height: 65vh;
+  overflow: auto;
+  width: min(80vw, 1000px);
+  border: 1px solid #3a3a3a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 15px;
+  overflow-x: hidden;
+}
+
+.store > .searchBar {
+  width: 95%;
+  height: 45px;
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+}
+.searchBar input {
+  all: unset;
+  width: 100%;
+  height: 18px;
+  padding: 10px;
+  background-color: #e0f7fa;
+  border-radius: 10px;
+  color: #121212;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.store .book {
+  /* min-height: 100px; */
+  width: 95%;
+  border: 1px solid #e0f7fa;
+  margin: 10px;
+  padding: 5px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.book .bookInfo {
+  width: 80%;
+  margin: 10px;
+}
+.book .bookName {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 5px;
+  margin-left: 5px;
+  width: 100%;
+  color: #f3f3f3;
+}
+.book .bookDescription {
+  font-size: 0.75rem;
+  line-height: 0.8rem;
+  margin-left: 6px;
+  width: 100%;
+  height: 1.9rem;
+  color: #e0e0e0;
+}
+.book .price {
+  color: #00d26a;
+  margin-left: 5px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: 1.1rem;
+  width: 100%;
+}
+.book .addToCart {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 130px;
+  height: 35px;
+  color: white;
+  cursor: pointer;
+  border-radius: 7px;
+  overflow: hidden;
+  align-self: center;
+  margin-right: 15px;
+}
+.addToCart p {
+  transition: all 0.2s ease-in-out;
+  height: 100%;
+  width: 100%;
+  background-color: rgb(132, 0, 255);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.book .addToCart p:hover {
+  background-color: #9b5de5;
+}
+.counter {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.counter span {
+  cursor: default;
+  flex-grow: 1;
+  text-align: center;
+}
+.counter button {
+  all: unset;
+  text-align: center;
+  height: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 7px;
+  transition: all 0.2s ease-in-out;
+  background-color: #7300ff;
+}
+.counter button:hover {
+  background-color: #9b5de5;
+}
+.notification {
+  position: fixed;
+  top: 10px;
+  left: -410px;
+  background-color: #171717;
+  color: whitesmoke;
+  border: 1px solid #3b3b3b;
+  width: 300px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 300;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.103);
+  border-radius: 10px;
+  transition: all 0.4s ease-in-out;
+}
+.notification.show {
+  left: 10px;
+}
+
+/* ==================ADMIN PAGE STYLING ===================== */
+
+.admin {
+  position: absolute;
+  top: 200px;
+  background-color: #121212;
+  overflow: auto;
+  width: min(80vw, 1000px);
+  border: 1px solid #3a3a3a;
+  border-radius: 15px;
+  overflow-x: hidden;
+}
+.admin .logIn {
+  height: 400px;
+  width: 100%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.admin .logIn h2 {
+  font-size: 2rem;
+  position: relative;
+  top: -28px;
+}
+.logIn input[type="text"],
+input[type="password"] {
+  width: min(70vw, 400px);
+  height: 35px;
+  padding: 10px;
+  margin-bottom: 20px;
+  background-color: #e0f7fa;
+  border-radius: 10px;
+}
+
+.logIn label {
+  margin-left: 5px;
+}
+
+.logIn .showSec button {
+  all: unset;
+  font-size: 0.8rem;
+  text-align: center;
+  border-radius: 10px;
+  height: 30px;
+  width: 130px;
+  background-color: #00c8ff;
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  transition: all 0.3s linear;
+}
+
+.logIn .showSec button:hover {
+  background-color: #009dc8;
+}
+
+.logIn input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none;
+}
+
+.logIn input[type="submit"] {
+  background-color: #7300ff;
+  color: white;
+}
+.logIn input[type="submit"]:hover {
+  background-color: #5900c7;
+  color: white;
+}
+.logIn input[type="reset"] {
+  background-color: red;
+  color: white;
+}
+.logIn input[type="reset"]:hover {
+  background-color: rgb(193, 0, 0);
+  color: white;
+}
+
+.logIn input[type="submit"],
+input[type="reset"] {
+  width: 100px;
+  height: 40px;
+  outline: none;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.admin .logIn form {
+  display: flex;
+  flex-direction: column;
+}
+
+.logIn .formBtn {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+}
+.admin .loggedIn h2 {
+  margin-bottom: 30px;
+}
+.admin .loggedIn {
+  min-height: 500px;
+  width: 100%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+}
+.admin .loggedIn form {
+  display: flex;
+  flex-direction: column;
+}
+.loggedIn form label {
+  display: flex;
+  flex-direction: column;
+}
+.loggedIn form label input,
+textarea:focus {
+  outline: none;
+}
+.loggedIn form label input {
+  width: min(70vw, 400px);
+  height: 35px;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background-color: #e0f7fa;
+}
+.loggedIn form label textarea {
+  width: min(70vw, 400px);
+  height: 95px;
+  padding: 10px;
+  margin-top: 6px;
+  margin-bottom: 20px;
+  background-color: #e0f7fa;
+  border-radius: 10px;
+}
+.loggedIn form #addBookBtn {
+  height: 35px;
+  width: 100px;
+  background-color: #e0f7fa;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+.loggedIn form #addBookBtn:hover {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.551);
+  background-color: #00c8ff;
+  color: white;
+}
+
+.loggedIn #logOut {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  height: 40px;
+  width: 100px;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 5px;
+  background-color: crimson;
+  color: white;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.loggedIn #logOut:hover {
+  background-color: red;
+}
+
+.cart {
+  color: white;
+  position: absolute;
+  top: 200px;
+  background-color: #121212;
+  overflow: auto;
+  width: min(80vw, 1000px);
+  min-height: 500px;
+  border: 1px solid #3a3a3a;
+  border-radius: 15px;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.cart h2 {
+  color: white;
+  font-size: 2rem;
+}
+.cart .emptyCart #totalPrice span {
+  color: #00d26a;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+.cart .emptyCart #totalPrice {
+  margin-top: 20px;
+}
+
+.cart .fullCart {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.cart .fullCart .cartItem {
+  height: 320px;
+  width: min(90%, 600px);
+  margin: 10px;
+  overflow-y: auto;
+}
+
+.cart .fullCart .grandTotal span {
+  color: #00d26a;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.cart .fullCart .cartItem .bookInCart {
+  /* border: 1px solid red; */
+  display: flex;
+  justify-content: space-between;
+  margin: 10px;
+}
+.cart .fullCart .cartItem .bookInCart .bookTotal {
+  color: #00d26a;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.cart .fullCart .grandTotal {
+  margin-top: 20px;
+}
+/* ====================UTILITY CLASSES HERE========================== */
+.none {
+  display: none !important;
+}
+
+/* ===============MEDIA QUERY====================== */
+
+@media (max-width: 768px) {
+  .book .bookInfo .bookName {
+    font-size: 0.8rem;
+  }
+  .book .bookInfo .bookDescription {
+    font-size: 0.5rem;
+  }
+  .book .addToCart {
+    width: 100px;
+    height: 23px;
+    margin-right: 0px;
+    gap: 20px;
+  }
+  .addToCart p {
+    font-size: 0.7rem;
+  }
+}
